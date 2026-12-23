@@ -1,0 +1,6 @@
+{
+  "name": "Cadence",
+  "description": "Turn any photograph into an original musical composition with AI score analysis, live Web Audio synthesis, and stereo WAV export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

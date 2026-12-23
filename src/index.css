@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0a0a0b;
+  --color-surface: #121215;
+  --color-surface-elevated: #18181c;
+  --color-hairline: #232329;
+  --color-ink: #f4f3ef;
+  --color-ink-muted: #9c9a94;
+  --color-ink-subtle: #6e6c66;
+  --color-accent: #e5a93c;
+  --color-accent-hover: #f0ba52;
+  --color-accent-soft: #261e12;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(229, 169, 60, 0.28);
+    color: #f4f3ef;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined dark-room range fader */
+input[type="range"].studio-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-fader::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #2c2c33;
+  border-radius: 9999px;
+}
+
+input[type="range"].studio-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #e5a93c;
+  margin-top: -5px;
+  border: 2px solid #0a0a0b;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-fader:hover::-webkit-slider-thumb,
+input[type="range"].studio-fader:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+input[type="range"].studio-fader::-moz-range-track {
+  height: 2px;
+  background: #2c2c33;
+  border-radius: 9999px;
+}
+
+input[type="range"].studio-fader::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #e5a93c;
+  border: 2px solid #0a0a0b;
+}
+
+input[type="range"].studio-fader:disabled::-webkit-slider-thumb {
+  background: #52504c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
